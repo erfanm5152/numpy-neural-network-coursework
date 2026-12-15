@@ -1,10 +1,24 @@
 # Neural Network in NumPy
 
-A Computational Intelligence notebook that reads binary IDX image and label files, trains a multilayer classifier using manual backpropagation, and evaluates it with held-out examples.
+A Computational Intelligence lab that classifies 28×28 handwritten digits. The notebook reads the binary IDX images and labels, flattens each image to 784 inputs, and learns weights using a forward pass and manual backpropagation in NumPy. The largest experiment uses two hidden layers of 16 units each and 10 output activations. The predicted digit is the index of the largest activation.
 
-Open [the original coursework notebook](notebooks/idx-neural-network.ipynb) with JupyterLab. Install the packages in `requirements.txt` and place these four uncompressed files in the notebook's working directory.
+![Network architecture from image pixels to the ten output activations](docs/network-architecture.png)
 
-- `train-images.idx3-ubyte` and `train-labels.idx1-ubyte`
-- `t10k-images.idx3-ubyte` and `t10k-labels.idx1-ubyte`
+## Experiments and recorded results
 
-Run preprocessing, training, and evaluation from top to bottom. The archived cell outputs are from the coursework run.
+The notebook starts with smaller training subsets, then compares per-example and matrix-based batch computation before running the final configuration on 60,000 images. The saved final run used batches of 50 for five epochs.
+
+| Split | Correct | Accuracy in the saved run |
+| --- | ---: | ---: |
+| Training | 54,475 / 60,000 | 90.79% |
+| Held-out test | 9,049 / 10,000 | 90.49% |
+
+![Original notebook plot showing cost over the five full-training epochs](docs/training-cost.png)
+
+The accuracy and plot come from the notebook's saved outputs. Because the weights are initialized randomly, a rerun may produce different values.
+
+## Reproduce the notebook
+
+1. Install the packages with `python -m pip install -r requirements.txt` and open [the coursework notebook](notebooks/idx-neural-network.ipynb) in JupyterLab.
+2. Place the uncompressed IDX files in the notebook's working directory. The notebook expects `train-images.idx3-ubyte`, `train-labels.idx1-ubyte`, `t10k-images.idx3-ubyte` and `t10k-labels.idx1-ubyte`.
+3. Run the cells in order. The final section plots the full-data training cost and evaluates the held-out set.
