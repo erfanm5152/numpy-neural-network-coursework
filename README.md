@@ -23,6 +23,10 @@ The notebook starts with smaller training subsets, then compares per-example and
 
 The accuracy and plot come from the notebook's saved outputs. Because the weights are initialized randomly, a rerun may produce different values.
 
+## Dataset
+
+The notebook uses [MNIST](https://www.tensorflow.org/datasets/catalog/mnist) for ten-class handwritten digit recognition. Its saved results use the original 60,000 training images and 10,000 test images. Use the four original IDX files with the names in the instructions below. If your download comes as compressed IDX archives, unpack them before running the notebook.
+
 ## Reproduce the notebook
 
 1. Install the packages with `python -m pip install -r requirements.txt` and open [the coursework notebook](notebooks/idx-neural-network.ipynb) in JupyterLab.
