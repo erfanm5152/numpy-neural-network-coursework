@@ -4,6 +4,12 @@ A Computational Intelligence lab that classifies 28×28 handwritten digits. The 
 
 ![Network architecture from image pixels to the ten output activations](docs/network-architecture.png)
 
+## Problem and solution
+
+Learn a ten-class digit classifier from image and label files using array operations. Each training image becomes one input vector and each label selects the target output. The forward pass calculates activations layer by layer. Backpropagation propagates the output error through the layers so each weight can be updated. The batch experiments organize the same kind of computation into matrices, reducing the need to loop over images in Python.
+
+Use the diagram to follow one prediction from pixels through the hidden layers. Use the cost and accuracy below to distinguish optimization on the training set from performance on its held-out test set.
+
 ## Experiments and recorded results
 
 The notebook starts with smaller training subsets, then compares per-example and matrix-based batch computation before running the final configuration on 60,000 images. The saved final run used batches of 50 for five epochs.
