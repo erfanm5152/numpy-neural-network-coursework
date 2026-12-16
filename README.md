@@ -6,13 +6,25 @@ A Computational Intelligence lab that classifies 28×28 handwritten digits. The 
 
 ## Problem and solution
 
-Learn a ten-class digit classifier from image and label files using array operations. Each training image becomes one input vector and each label selects the target output. The forward pass calculates activations layer by layer. Backpropagation propagates the output error through the layers so each weight can be updated. The batch experiments organize the same kind of computation into matrices, reducing the need to loop over images in Python.
+Learn a ten-class digit classifier from image and label files using array operations. Each training image becomes one input vector and each label selects the target output. The forward pass calculates activations layer by layer. Backpropagation propagates the output error through the layers so each weight can be updated. The batch experiments use matrix operations for each image’s forward and backward pass, then accumulate the image gradients before updating the parameters.
 
 Use the diagram to follow one prediction from pixels through the hidden layers. Use the cost and accuracy below to distinguish optimization on the training set from performance on its held-out test set.
 
+## What the model updates
+
+Each image is a `784 × 1` column, and its target is a `10 × 1` one-hot column. In the full-data experiment, the 16-unit layers and the 10-unit output all apply a sigmoid. The output layer's squared error against the target drives backpropagation. The ten output values are independent activations, and prediction takes their largest index.
+
+| Layer | Weight matrix | Activation per image |
+| --- | ---: | ---: |
+| Input → first hidden layer | 16 × 784 | 16 × 1 |
+| First → second hidden layer | 16 × 16 | 16 × 1 |
+| Second hidden → output layer | 10 × 16 | 10 × 1 |
+
+For example, the output error signal is a `10 × 1` column. Multiplying it by the previous layer's transposed activation (`1 × 16`) gives one image's `10 × 16` gradient for the output weights. The final loop sums those contributions for 50 images and divides by 50 before each update. It also records the mean squared-error cost per training image for the epoch.
+
 ## Experiments and recorded results
 
-The notebook starts with smaller training subsets, then compares per-example and matrix-based batch computation before running the final configuration on 60,000 images. The saved final run used batches of 50 for five epochs.
+The notebook starts with smaller training subsets, then compares per-example updates with mini-batch updates before running the final configuration on 60,000 images. The saved final run used batches of 50 for five epochs.
 
 | Split | Correct | Accuracy in the saved run |
 | --- | ---: | ---: |
